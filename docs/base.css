@@ -1310,7 +1310,7 @@ footer {
   .workflow-grid,
   .start-grid,
   .faq-wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .fact-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1344,7 +1344,10 @@ footer {
 }
 
 @media (max-width: 440px) {
-  .fact-strip { grid-template-columns: 1fr; }
+  html, body { overflow-x: clip; }
+  .hero-meta { gap: 6px 10px; }
+  .hero-meta span:not(:first-child) { padding-left: 10px; }
+  .fact-strip { grid-template-columns: minmax(0, 1fr); }
   .fact-item { padding: 14px 0 !important; border-right: 0 !important; border-top: var(--rule); }
   .fact-item:first-child { border-top: 0; }
   .window-bar { padding: 8px 12px; }
