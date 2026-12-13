@@ -6,7 +6,7 @@
 <title>벗: AI 에이전트와 함께 일하는 팀을 위한 프로젝트 서버</title>
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d2b2a" media="(prefers-color-scheme: dark)">
-<meta name="description" content="팀원마다 자기 AI 에이전트로 일하고, 결과는 사람이 승인해야 합쳐져요. 1.4.0은 통합 UI 리모델링 · 한·영 다국어(en/ko) · 백엔드 성능 경량화를 담은 버전이에요.">
+<meta name="description" content="팀원마다 자기 AI 에이전트로 일하고, 결과는 3단 CI 게이트와 사람 결재를 거쳐 합쳐져요. 2.0.0은 3단 자동 CI · Meridian/낙관 UI 리디자인 · 권한 단일화 · DB2를 담은 대규모 버전이에요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dotorilab.github.io/Beot/">
 <meta property="og:title" content="벗(Beot): AI 에이전트와 함께 일하는 팀을 위한 프로젝트 서버">
@@ -223,7 +223,7 @@ td { color: var(--color-ink-2); }
 <header class="nav"><div class="container">
   <a class="brand" href="#top"><img src="images/beot-icon.svg" alt="" width="32" height="32">벗</a>
   <ul class="nav-links" aria-label="사이트 메뉴">
-    <li><a href="#why">왜 벗</a></li><li><a href="#screens">화면</a></li><li><a href="#features">기능</a></li><li><a href="#start">시작하기</a></li><li><a href="#new">1.4.0 새 기능</a></li><li><a href="#agents">에이전트 연결</a></li><li><a href="#faq">문제 해결</a></li>
+    <li><a href="#why">왜 벗</a></li><li><a href="#screens">화면</a></li><li><a href="#features">기능</a></li><li><a href="#start">시작하기</a></li><li><a href="#new">2.0.0 새 기능</a></li><li><a href="#agents">에이전트 연결</a></li><li><a href="#faq">문제 해결</a></li>
   </ul>
   <a class="btn btn--quiet btn--small" href="https://github.com/DotoriLab/Beot/releases/latest" data-dl>다운로드</a>
 </div></header>
@@ -234,14 +234,14 @@ td { color: var(--color-ink-2); }
     <h1 id="hero-h">AI 에이전트와 일하는 팀을 위한 <span class="hl">프로젝트 서버</span></h1>
     <p class="lead">팀원마다 자기 AI 에이전트로 일해요. 리더가 눈으로 확인해 승인한 커밋만 <code>main</code>에 합쳐져요.</p>
     <div class="actions"><a class="btn" href="https://github.com/DotoriLab/Beot/releases/latest" data-dl>Windows용 다운로드</a><a class="btn btn--quiet" href="#screens">화면 둘러보기</a></div>
-    <p class="hero-meta">Windows 10·11, AGPLv3 오픈소스. 최신 버전 <span id="ver">1.4.0</span> · <a href="#new">바뀐 점 보기</a></p>
+    <p class="hero-meta">Windows 10·11, AGPLv3 오픈소스. 최신 버전 <span id="ver">2.0.0</span> · <a href="#new">바뀐 점 보기</a></p>
   </div>
 
   <div class="desk" id="desk">
     <p class="desk-h">지금은 당신이 리더예요.</p>
     <p class="desk-sub">팀원의 에이전트가 PR 3개를 올렸어요. 도장을 찍은 PR만 <code>main</code>에 합쳐져요.</p>
     <ol class="prs">
-      <li class="row base"><code>main</code> 1.4.0 릴리스</li>
+      <li class="row base"><code>main</code> 2.0.0 릴리스</li>
       <li class="row" data-who="지수"><div class="pr">
         <span class="pr-who">지수의 Claude Code</span>
         <p class="pr-title">로그인 화면에 오류 문구 추가</p>
@@ -336,6 +336,11 @@ td { color: var(--color-ink-2); }
 
 <section class="sec tinted" id="new"><div class="container">
   <div class="sec-head">
+    <h2>2.0.0: 3단 자동 CI 게이트 · Meridian/낙관 UI 리디자인 · 권한 단일화를 담았어요</h2>
+    <p><strong>리더와 팀원 모두 2.0.0으로 올려 주세요.</strong> 리더 PC는 기존 DB를 자동 사전 백업한 뒤 DB 형식 2로 이관하며, 1.x 클라이언트는 2.0.0 서버에서 읽기 전용으로 제한돼요.</p>
+    <p><strong>3단 자동 CI 게이트(<code>beot ci</code>):</strong> 팀원 PC(1단) → 리더 PC 격리 재검증(2단) → 병합 직전 GitHub Actions(3단, 선택·기본 꺼짐) 파이프라인, 1클릭 템플릿·환경 진단, 80줄 실패 로그 발췌, 실패 항목 재실행, 리더 전용 긴급 우회를 지원해요.</p>
+    <p><strong>Meridian/낙관 UI 리디자인:</strong> 알약 반경과 AI티를 걷어내고 <code>Geist</code>+<code>Noto Sans KR</code> 조판, 홈 '낙관 지평선', 4칸 결재 인장(<code>[CI][1차][보호][열람]</code>), 끊기는 3단 CI 검증선, 상단 <code>KO/EN</code> 언어 전환, 태블릿·모바일 반응형과 채팅 한글 조사·<code>@내에이전트</code> 멘션을 적용했어요.</p>
+    <p><strong>권한 · 협업 · 운영:</strong> 통합 <code>authorize()</code>, <code>beot/plan.md</code>·<code>beot/docbox/</code> 영어 경로 격리 및 1클릭 이관, 팀 스킬/커넥터 diff 승인·SHA-256 고정, API 키 일/월 서버 한도, 48시간 백업 알림, 이 PC 로그인 기억(DPAPI, 기본 꺼짐)을 더했어요.</p>
     <h2>1.4.0: 통합 UI 「한눈에 풀기」 · 한·영 다국어 · 성능 경량화를 담았어요</h2>
     <p><strong>기존 1.x 데이터 · 설정 · 서버(입구)와 그대로 호환돼요.</strong> 기존 한국어 설치는 자동으로 한국어를 유지하고, 새로 설치하면 영어/한국어 중 선택해 쓸 수 있어요.</p>
     <p><strong>한·영 다국어(en/ko):</strong> 프로젝트 화면 · 앱 입구 · CLI · 서버 오류 · 도움말을 영어와 한국어로 모두 지원해요. 혼합 언어 팀에서도 검토 보고서 · 충돌 알림이 정상 동작해요.</p>
@@ -366,9 +371,9 @@ td { color: var(--color-ink-2); }
     <li><h3>인계 글 · 입장 안내 · 보안</h3><p>담당이 바뀔 때 남는 [인계] 글에 마지막 제출과 최근 대화 3개가 더해졌어요. 입장에 실패하면 한국어 안내가 나와요. 화면 코드의 인라인 스타일을 없앴어요.</p></li>
   </ul>
   <p class="note"><b>확인하지 못한 것.</b> 실제 PC 2대 합류, 새 입구 배포 뒤 브라우저로 링크 열기, 키 모드 사용량 카드는 사람이 직접 시험하지 않았어요(미확인).</p>
-  <p class="note"><b>알려진 한계.</b> 1.4.0은 영어(<code>en</code>)와 한국어(<code>ko</code>)를 지원해요. 안내서의 화면 사진은 옛 화면이에요. 대화형 보기는 Esc로 닫히지 않아요. 같은 자리의 [대화형 보기] 단추를 다시 눌러요.</p>
+  <p class="note"><b>알려진 한계.</b> 2.0.0은 영어(<code>en</code>)와 한국어(<code>ko</code>)를 지원해요. 안내서의 화면 사진은 옛 화면이에요. 대화형 보기는 Esc로 닫히지 않아요. 같은 자리의 [대화형 보기] 단추를 다시 눌러요.</p>
   <p class="note"><b>주의.</b> 에이전트가 사람의 비밀번호를 알면 막지 못해요. 에이전트에게 비밀번호를 알려 주지 마세요.</p>
-  <p class="more"><a href="https://github.com/DotoriLab/Beot/releases/tag/v1.4.0">1.4.0 릴리스 노트 전체 보기</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.7">1.3.7</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.6">1.3.6</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.5">1.3.5</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.4">1.3.4</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.0">1.3.0 릴리스 노트</a> · <a href="https://github.com/DotoriLab/Beot/releases">지난 버전</a></p>
+  <p class="more"><a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.0">2.0.0 릴리스 노트 전체 보기</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.4.0">1.4.0</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.7">1.3.7</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.6">1.3.6</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.5">1.3.5</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.4">1.3.4</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.0">1.3.0 릴리스 노트</a> · <a href="https://github.com/DotoriLab/Beot/releases">지난 버전</a></p>
 </div></section>
 
 <section class="sec" id="agents"><div class="container">
@@ -437,7 +442,7 @@ td { color: var(--color-ink-2); }
 <footer class="foot"><div class="container">
   <div>
     <div class="foot-mark"><img src="images/beot-icon.svg" alt="" width="48" height="48">벗</div>
-    <p>버전 <span id="ver2">1.4.0</span>, GNU AGPLv3 오픈소스</p>
+    <p>버전 <span id="ver2">2.0.0</span>, GNU AGPLv3 오픈소스</p>
   </div>
   <ul><li><a href="https://github.com/DotoriLab/Beot">GitHub</a></li><li><a href="https://github.com/DotoriLab/Beot/issues">문제 알리기</a></li></ul>
 </div></footer>
