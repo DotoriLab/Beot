@@ -10,13 +10,13 @@
 <p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 사람이 검토해 합칩니다.</p>
 
 <p align="center">
-  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/Windows-v2.0.1-b6452c?style=flat-square" alt="Windows v2.0.1 릴리스"></a>
+  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.0.1-b6452c?style=flat-square" alt="Windows v2.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-233938?style=flat-square" alt="AGPL-3.0 라이선스"></a>
   <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/DotoriLab-Beot-40605a?style=flat-square" alt="벗 공식 사이트"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-setup-2.0.1.exe">Windows 설치 파일 받기</a></strong> ·
+  <strong><a href="https://dotorilab.github.io/Beot/#install">Windows 설치 파일 받기</a></strong> ·
   <a href="https://dotorilab.github.io/Beot/#desk">승인 체험</a> ·
   <a href="docs/안내서/벗_안내서.pdf">안내서 PDF</a> ·
   <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.1">릴리스 노트</a>
