@@ -7,19 +7,19 @@
 
 <h1 align="center">벗 · Beot</h1>
 
-<p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 사람이 검토해 합칩니다.</p>
+<p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 <b>3단 자동 CI 검증</b>과 <b>사람의 최종 승인</b>을 거쳐 <code>main</code>에 합칩니다.</p>
 
 <p align="center">
-  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.0.1-b6452c?style=flat-square" alt="Windows v2.0.1"></a>
+  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.2.0-b6452c?style=flat-square" alt="Windows v2.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-233938?style=flat-square" alt="AGPL-3.0 라이선스"></a>
   <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/DotoriLab-Beot-40605a?style=flat-square" alt="벗 공식 사이트"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://dotorilab.github.io/Beot/#install">Windows 설치 파일 받기</a></strong> ·
+  <strong><a href="https://dotorilab.github.io/Beot/#start">Windows 설치 파일 받기</a></strong> ·
   <a href="https://dotorilab.github.io/Beot/#desk">승인 체험</a> ·
   <a href="docs/안내서/벗_안내서.pdf">안내서 PDF</a> ·
-  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.1">릴리스 노트</a>
+  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.2.0">v2.2.0 릴리스 노트</a>
 </p>
 
 ## 한눈에 보기
@@ -29,14 +29,14 @@
 | 단계 | 담당 | 결과 |
 | --- | --- | --- |
 | 일 배정 | 리더 | 계획서에서 일을 나누고 담당자와 선행 작업을 정합니다. |
-| 작업과 제출 | 팀원과 에이전트 | `member/이름/…` 가지에 변경을 올리고 검토를 요청합니다. |
-| 검토 | 검토자 | 바뀐 파일과 자동 검사 결과를 확인합니다. 수정이 필요하면 의견을 남깁니다. |
-| 최종 승인 | 사람 | 확인한 커밋만 `main`에 합칩니다. 새 커밋이 올라오면 다시 검토합니다. |
+| 작업과 제출 | 팀원과 에이전트 | `member/이름/…` 가지에 변경을 올리고 1단 로컬 검사를 거쳐 제출합니다. |
+| 3단 CI · 검토 | 서버 · 검토자 | 리더 PC 격리 재검증(2단)과 최종 게이트(3단) 결과를 확인합니다. |
+| 최종 승인 | 사람 | 비밀번호를 확인한 커밋만 `main`에 합칩니다. 새 커밋이 올라오면 다시 검토합니다. |
 
 <details open>
-<summary>작업 화면 미리보기 · UI 개선 기준 (한지·벼루 테마)</summary>
+<summary>작업 화면 미리보기 (한지·벼루 테마)</summary>
 
-| 프로젝트 홈 (한지) | 제출 검토 · 승인 레일 |
+| 프로젝트 홈 (한지) | 제출 검토 · 3단 CI 승인 레일 |
 | --- | --- |
 | ![한지 테마에서 본 팀별 작업 현황](docs/images/shots-v201/v201-home-hanji.png) | ![제출 단계와 검토 결과](docs/images/shots-v201/v201-review-hanji.png) |
 | ![벼루 테마의 프로젝트 홈](docs/images/shots-v201/v201-home-byeoru.png) | ![팀 채널과 대화 기록](docs/images/shots-v201/v201-chat-hanji.png) |
@@ -45,34 +45,67 @@
 
 </details>
 
-## 주요 기능
+## 핵심 기능 (v2.2.0)
 
-- **일과 대화** — 목록, 칸반, 타임라인으로 진척을 확인합니다. 대화에서 `@내에이전트`로 내 에이전트에 지시합니다. 기록에는 사람과 에이전트를 구분해 표시합니다.
-- **자동 검사** — 팀원 PC에서 제출 전에 검사하고 리더 PC의 격리 환경에서 다시 검사합니다. GitHub 프로젝트는 병합 전 GitHub Actions 검사를 추가할 수 있습니다.
-- **검토와 결정** — 리더 에이전트가 계획서 초안과 1차 검토를 맡을 수 있습니다. 최종 승인과 반려는 사람이 결정합니다. 프로젝트마다 필요한 검토 인원을 정합니다.
-- **파일과 연결 도구** — 파일 탭에서 이전 버전을 확인합니다. 팀 공통 커넥터는 변경 내역을 검토해 승인합니다. Orca 봇은 앱 설정에서 연결합니다.
-- **작업 화면** — 한국어와 영어를 전환하고 한지·벼루·먹·붓 테마를 고릅니다.
+### 3단 CI 파이프라인 (Fail-Closed 자동 검증)
+에이전트의 자기 보고만 믿지 않고, 제출부터 병합까지 3단계로 자동 검증합니다.
 
-[**v2.0.1에서 달라진 점**](https://github.com/DotoriLab/Beot/releases/tag/v2.0.1) · 넓은 화면에서 본문을 가운데 맞췄습니다. 개인 대화와 검토 제목의 줄바꿈을 고쳤습니다. 홈을 열 때 활동 기록을 중복으로 불러오던 문제도 해결했습니다.
+| 단계 | 실행 시점 · 위치 | 역할 |
+| --- | --- | --- |
+| **1단 · 로컬** (`pre_submit`) | 제출 전 · 팀원 PC | 빠른 문법·린트 사전 검사 |
+| **2단 · 리더 격리** (`on_submit`) | 제출 즉시 · 리더 PC | `.git`을 제거한 클린 격리 트리(`BASE_ENV_WHITELIST` + `BEOT_TREE_FILES`)에서 재검증, 실시간 SSE 로그 스트리밍, 스마트 스킵, 충돌 감지 |
+| **3단 · 최종 게이트** (`pre_merge`) | 병합 직전 · GitHub Actions 비공개 미러 / 로컬 폴백 | `tier3_enabled` 시 Fail-Closed 차단 및 자동 큐잉, 원격 장애 시 안전 폴백, 서버 재시작 시 자동 복구 |
+
+- 과업별 외부 필수 검사(`check_cmd`)가 있으면 로컬 CI 통과 여부와 별개로 AND 조건으로 함께 검증합니다.
+- 꼭 필요한 경우에만 비밀번호를 입력한 리더가 사유를 남겨 긴급 우회할 수 있습니다(충돌은 우회 불가).
+
+### AI 보조 자가검증 초기 CI 세팅 (`beot ci init --verify / --ai`)
+- Python, Node, Rust, Go, ROS 2(`package.xml`) 모노레포와 커스텀 게이트 스크립트, 호스트 런타임을 자동 프로파일링합니다.
+- `.git` 없는 클린 격리 트리에서 전 체크를 실제 드라이런(최대 3회 루프 · 실패/미지원 런타임 자동 가지치기)해 **100% PASS가 증명된 `.beot/checks.toml`** 과 실행 증거 표를 생성합니다.
+- 웹 UI `[프로젝트 관리]`에서도 버튼 한 번으로 검증된 CI 초안과 권장 보호 경로(`protect_paths`)를 확인하고 적용합니다.
+
+### 모바일 PWA · 자체 Web Push & 양방향 격리 AI 비서 브리핑
+- **모바일 PWA + 1클릭 Web Push**: 별도 메신저 앱 설치 없이 폰 브라우저(Android Chrome · iOS Safari 홈 화면 추가)에서 종단간 암호화(RFC 8291/8292) 알림을 받습니다. 기본 무제목 · 기기별 40자 토글 · 5분 묶음 · 방해 금지(22:00~08:00)를 지원합니다.
+- **양방향 격리 AI 비서 브리핑 (`sc_brief`)**: Claude Duet · Meta Muse 같은 모바일 AI 비서에 읽기 전용 MCP 도구(`assistant_brief`)를 연결합니다. 쓰기·타 도구·REST·git 역개입을 차단하고, 팀원 입력 본문도 0바이트만 내보내(Zero-Text) 간접 프롬프트 인젝션을 막습니다.
+
+### 사람 중심 승인 · 협업 · 다국어 UI
+- **결정마다 비밀번호 · 보호 파일 경고**: 최종 승인·반려는 비밀번호로 로그인한 사람만 결정하며, `CLAUDE.md`·`.github/**` 등 보호 경로 변경 시 명시적 확인을 요구합니다. 프로젝트마다 팀원 다수결 승인 인원도 지정합니다.
+- **일과 대화 · 파일 탭**: 목록, 칸반, 타임라인, 대화형 보기를 제공하고, 파일 탭에서 버전 기록 확인과 되돌리기를 지원합니다.
+- **한국어·영어 & 문방사우 4테마**: 한/영 즉시 전환, 한지·벼루·먹·붓 테마, 자동 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동을 지원합니다.
+
+<details>
+<summary><b>최근 릴리스별 업데이트 요약 (v2.2.0 ~ v1.3.5)</b></summary>
+
+- [**v2.2.0**](https://github.com/DotoriLab/Beot/releases/tag/v2.2.0) — 3단 CI 엔진 결함 6건 수정(Tier 3 Fail-Closed·원격 폴러 타임아웃 분리·큐 격리·`check_cmd` AND·`BEOT_TREE_FILES`·`env_error`), AI 보조 자가검증 초기 CI 파이프라인(`beot ci init --verify/--ai` + 웹 UI 모달), 2차 독립 교차 보안 검토(Claude Opus 5.5 + Gemini 4 Carbon) 반영.
+- [**v2.1.1 ~ v2.1.4**](https://github.com/DotoriLab/Beot/releases/tag/v2.1.4) — 3단 GitHub Actions 미러 설정 UI/CLI(`beot ci config`), 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동, `[AI 비서 연결]` 범용 4단계 안내 및 공개 터널 주소 우선 표시.
+- [**v2.1.0**](https://github.com/DotoriLab/Beot/releases/tag/v2.1.0) — 모바일 PWA + 1클릭 자체 Web Push 알림(RFC 8291/8292), 양방향 격리 모바일 AI 비서 브리핑(`sc_brief` / `assistant_brief`).
+- [**v2.0.0 ~ v2.0.1**](https://github.com/DotoriLab/Beot/releases/tag/v2.0.1) — 3단 CI 파이프라인 도입, 한국어·영어 다국어(i18n) 지원, 4계층 DAG 모듈화 및 전 화면 UI E2E 밸런스 최적화.
+- [**v1.3.0 ~ v1.3.5**](https://github.com/DotoriLab/Beot/releases/tag/v1.3.5) — 문방사우 4테마 UI 개편, 초대 링크 1줄 합류, 승인 커밋 SHA 고정 병합, 검토 중 재제출 차단, 팀원 승인 인원 설정.
+
+</details>
 
 ## 빠른 시작
 
 Windows 10 또는 11과 Git이 필요합니다. 팀원은 사용할 AI 에이전트에 미리 로그인하세요. 설치판은 Python을 따로 설치할 필요가 없습니다.
 
-1. [설치판](https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-setup-2.0.1.exe)을 실행하거나 [Windows ZIP](https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-2.0.1-windows.zip) 또는 [포터블 ZIP](https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-portable-2.0.1.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.0.1/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
+1. [설치판 (beot-setup-2.2.0.exe)](https://github.com/DotoriLab/Beot/releases/download/v2.2.0/beot-setup-2.2.0.exe)을 실행하거나 [포터블 ZIP (beot-portable-2.2.0.zip)](https://github.com/DotoriLab/Beot/releases/download/v2.2.0/beot-portable-2.2.0.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.2.0/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
 2. `app` 폴더와 같은 위치에 있는 `beot.exe`를 엽니다.
 3. 아래에서 내 역할에 맞는 절차를 따릅니다.
 
 | 역할 | 처음 할 일 |
 | --- | --- |
 | [서버장](docs/안내서/벗_안내서.md#2부-서버장) | Cloudflare 도메인을 준비합니다. **입구 열기**로 팀이 접속할 주소를 만들고 리더를 초대합니다. |
-| [리더](docs/안내서/벗_안내서.md#3부-리더) | 초대를 받아 **계정 만들기**를 마칩니다. **만들고 켜기**로 프로젝트를 연 뒤 팀원을 초대합니다. |
+| [리더](docs/안내서/벗_안내서.md#3부-리더) | 초대를 받아 **계정 만들기**를 마칩니다. **만들고 켜기**로 프로젝트를 연 뒤 3단 CI와 팀원을 설정합니다. |
 | [팀원](docs/안내서/벗_안내서.md#4부-팀원) | **기존 입구로 들어가기**에서 받은 주소와 프로젝트 코드, 초대 코드를 입력합니다. 작업 폴더에서 에이전트를 엽니다. |
 
-팀원은 PowerShell에서도 합류할 수 있습니다. `beot.exe`가 있는 폴더에서 `example.com`을 받은 입구 주소로 바꿔 실행하세요.
+팀원은 PowerShell에서도 합류하거나 CI 초안을 자가검증할 수 있습니다.
 
 ```powershell
+# 팀원 합류 (example.com을 받은 입구 주소로 변경)
 .\beot.exe join --server example.com
+
+# 저장소에서 자가검증된 .beot/checks.toml 자동 생성
+beot ci init --verify
 ```
 
 **1.x에서 올릴 때** 리더와 팀원 모두 업데이트하세요. 2.x 서버에서 1.x 앱은 읽기만 가능합니다. 직접 연결 방식의 `.mcp.json`을 쓰면 업데이트 후 합류 명령을 한 번 더 실행하세요. [2.0 전환 안내](https://github.com/DotoriLab/Beot/releases/tag/v2.0.0)

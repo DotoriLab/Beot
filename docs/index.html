@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>벗 Beot — AI 팀 협업 프로젝트 서버 · DotoriLab</title>
-  <meta name="description" content="리더 PC에서 프로젝트를 열고 팀원의 AI 에이전트가 제출한 코드를 사람이 검토해 main에 합칩니다. v2.0.1 작업 화면, 승인 워크플로우, Windows 설치판과 안내서를 제공합니다.">
+  <meta name="description" content="리더 PC에서 프로젝트를 열고 팀원의 AI 에이전트가 제출한 코드를 3단 자동 CI 검증과 사람의 최종 승인을 거쳐 main에 합칩니다. v2.2.0 AI 자가검증 CI 세팅, 모바일 PWA Web Push, 양방향 격리 AI 비서 브리핑을 제공합니다.">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181b1e">
   <link rel="canonical" href="https://dotorilab.github.io/Beot/">
@@ -35,7 +35,7 @@
           <img src="images/beot-icon.svg" width="32" height="32" alt="">
           <span>벗 Beot</span>
         </a>
-        <a class="version-badge" href="#new">v2.0.1</a>
+        <a class="version-badge" href="#new">v2.2.0</a>
         <a class="lab-link" href="https://github.com/DotoriLab">DotoriLab</a>
       </div>
       <div class="mast-right">
@@ -65,19 +65,19 @@
           <h1 id="hero-h">AI와 나눠 일하고<br><span class="accent-stroke">사람이 승인합니다.</span></h1>
         </div>
         <div class="hero-summary">
-          <p class="hero-lead">리더 PC에서 프로젝트를 엽니다. 팀원마다 자기 AI 에이전트로 가지에서 작업하고, 사람이 검토한 커밋만 <code>main</code>에 합칩니다.</p>
+          <p class="hero-lead">리더 PC에서 프로젝트를 엽니다. 팀원마다 자기 AI 에이전트로 가지에서 작업하고, <strong>3단 자동 CI 검증</strong>과 <strong>사람의 최종 승인</strong>을 통과한 커밋만 <code>main</code>에 합칩니다.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-setup-2.0.1.exe">
+            <a class="btn-primary" href="https://github.com/DotoriLab/Beot/releases/download/v2.2.0/beot-setup-2.2.0.exe">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
-              <span>Windows 설치판 받기 (v2.0.1)</span>
+              <span>Windows 설치판 받기 (v2.2.0)</span>
             </a>
             <a class="btn-secondary" href="#start">설치 · 합류 방법</a>
           </div>
           <div class="hero-meta">
             <span>Windows 10·11</span>
-            <span>Git 필요</span>
+            <span>3단 CI · 자가검증</span>
             <span>AGPL-3.0</span>
-            <span><a href="#new">v2.0.1 변경 사항</a></span>
+            <span><a href="#new">v2.2.0 변경 사항</a></span>
           </div>
         </div>
       </div>
@@ -109,12 +109,12 @@
 
       <dl class="fact-strip">
         <div class="fact-item">
-          <dt class="fact-label">역할 분담</dt>
-          <dd class="fact-value">서버장 · 리더 · 팀원 3단 구조</dd>
+          <dt class="fact-label">3단 CI 검증</dt>
+          <dd class="fact-value">로컬 · 리더 격리 · GitHub Actions + AI 자가검증 세팅</dd>
         </div>
         <div class="fact-item">
-          <dt class="fact-label">연결 에이전트</dt>
-          <dd class="fact-value">Claude Code · Codex · Cursor · Gemini · Orca</dd>
+          <dt class="fact-label">모바일 · AI 비서</dt>
+          <dd class="fact-value">PWA Web Push + 양방향 격리 읽기 전용 브리핑</dd>
         </div>
         <div class="fact-item">
           <dt class="fact-label">문방사우 테마</dt>
@@ -122,7 +122,7 @@
         </div>
         <div class="fact-item">
           <dt class="fact-label">최신 배포판</dt>
-          <dd class="fact-value">Windows v2.0.1 (설치판 · ZIP · 포터블)</dd>
+          <dd class="fact-value">Windows v2.2.0 (설치판 · 포터블)</dd>
         </div>
       </dl>
     </section>
@@ -372,7 +372,7 @@
               <span style="background:#9c3d52"></span>
             </div>
             <p class="theme-desc">차분한 대나무·세이지 좌측 레일과 짙은 소나무색 강조가 돋보이는 녹색 작업실 테마입니다.</p>
-            <a class="theme-try" href="#install">v2.0.1에서 사용해 보기</a>
+            <a class="theme-try" href="#start">v2.2.0에서 사용해 보기</a>
           </article>
         </div>
       </div>
@@ -382,7 +382,7 @@
     <section class="section container" id="start" aria-labelledby="start-h">
       <div class="sec-head">
         <div>
-          <p class="sec-kicker">Install · v2.0.1</p>
+          <p class="sec-kicker">Install · v2.2.0</p>
           <h2 id="start-h">Windows에서 바로 시작하기</h2>
         </div>
         <p class="sec-desc">Windows 10·11과 Git이 필요합니다. 설치판에는 Python이 포함되어 별도 설치가 필요 없습니다. 팀원은 사용할 AI 에이전트에 먼저 로그인해 두세요.</p>
@@ -392,37 +392,40 @@
         <div>
           <h3>배포판 내려받기</h3>
           <div class="download-list">
-            <a class="download-row" href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-setup-2.0.1.exe">
+            <a class="download-row" href="https://github.com/DotoriLab/Beot/releases/download/v2.2.0/beot-setup-2.2.0.exe">
               <div>
                 <strong>Windows 설치판</strong>
-                <small>beot-setup-2.0.1.exe · Python 포함 권장</small>
+                <small>beot-setup-2.2.0.exe · Python 포함 권장</small>
               </div>
               <span class="download-tag">EXE ↓</span>
             </a>
-            <a class="download-row" href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-2.0.1-windows.zip">
-              <div>
-                <strong>일반 압축판</strong>
-                <small>beot-2.0.1-windows.zip · 폴더째 해제</small>
-              </div>
-              <span class="download-tag">ZIP ↓</span>
-            </a>
-            <a class="download-row" href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/beot-portable-2.0.1.zip">
+            <a class="download-row" href="https://github.com/DotoriLab/Beot/releases/download/v2.2.0/beot-portable-2.2.0.zip">
               <div>
                 <strong>포터블판</strong>
-                <small>beot-portable-2.0.1.zip · data 폴더 분리 실행</small>
+                <small>beot-portable-2.2.0.zip · data 폴더 분리 실행</small>
               </div>
               <span class="download-tag">ZIP ↓</span>
             </a>
           </div>
-          <a class="sha-link" href="https://github.com/DotoriLab/Beot/releases/download/v2.0.1/SHA256SUMS.txt">파일별 SHA-256 해시 확인 ↗</a>
+          <a class="sha-link" href="https://github.com/DotoriLab/Beot/releases/download/v2.2.0/SHA256SUMS.txt">파일별 SHA-256 해시 확인 ↗</a>
 
           <div class="release-callout" id="new">
             <div class="release-callout-head">
-              <h3>v2.0.1 변경 사항</h3>
-              <span><a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.1">릴리스 노트</a> · <a href="https://github.com/DotoriLab/Beot/releases">모든 버전</a></span>
+              <h3>v2.2.0 변경 사항</h3>
+              <span><a href="https://github.com/DotoriLab/Beot/releases/tag/v2.2.0">릴리스 노트</a> · <a href="https://github.com/DotoriLab/Beot/releases">모든 버전</a></span>
             </div>
-            <p>넓은 창에서 본문을 가운데 맞추고, 개인 대화와 검토 제목의 줄바꿈을 다듬었습니다. 태블릿에서 영문 관리 화면이 넘치던 문제와 홈 진입 시 활동 기록 중복 호출을 고쳤습니다.</p>
-            <p><strong>1.x에서 옮긴다면</strong> 리더와 팀원 모두 업데이트하세요. 2.x 서버에서 1.x 앱은 읽기만 가능합니다. 직접 연결 방식의 <code>.mcp.json</code>을 쓰면 합류 명령을 한 번 더 실행하세요. <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.0">2.0 전환 안내 ↗</a></p>
+            <p><strong>3단 CI 엔진 강화 &amp; AI 보조 자가검증 세팅</strong> — Tier 3 Fail-Closed 및 자동 큐잉, 원격 폴러 타임아웃 분리·재시작 복구, 큐 티어 격리, <code>check_cmd</code> AND 게이트, <code>BEOT_TREE_FILES</code>를 반영했습니다. <code>beot ci init --verify / --ai</code>와 웹 UI 검증 모달로 격리 드라이런 100% PASS가 증명된 <code>.beot/checks.toml</code>을 자동 생성합니다.</p>
+            <div class="faq-list" style="margin-top: 12px;">
+              <details>
+                <summary>각 릴리스별 업데이트 사항 펼쳐 보기 (v2.2.0 ~ v1.3.5)</summary>
+                <p><strong>v2.2.0</strong> — 3단 CI 엔진 결함 6건 수정, AI 보조 자가검증 CI 세팅(<code>beot ci init --verify/--ai</code> + 웹 UI 모달), 2차 독립 교차 보안 검토(Claude Opus 5.5 + Gemini 4 Carbon) 반영. <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.2.0">전체 노트 ↗</a></p>
+                <p><strong>v2.1.1 ~ v2.1.4</strong> — 3단 GitHub Actions 미러 설정 UI/CLI(<code>beot ci config</code>), 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동, <code>[AI 비서 연결]</code> 범용 4단계 안내 및 공개 터널 주소 우선 표시. <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.1.4">2.1.4 ↗</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.1.1">2.1.1 ↗</a></p>
+                <p><strong>v2.1.0</strong> — 모바일 PWA + 1클릭 자체 Web Push 알림(RFC 8291/8292), 양방향 격리 모바일 AI 비서 브리핑(<code>sc_brief</code> / <code>assistant_brief</code>). <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.1.0">전체 노트 ↗</a></p>
+                <p><strong>v2.0.0 ~ v2.0.1</strong> — 3단 CI 파이프라인 도입, 한국어·영어 다국어(i18n) 지원, 4계층 DAG 모듈화 및 전 화면 UI E2E 밸런스 최적화. <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.1">2.0.1 ↗</a> · <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.0">2.0.0 ↗</a></p>
+                <p><strong>v1.3.0 ~ v1.3.5</strong> — 문방사우 4테마 UI 개편, 초대 링크 1줄 합류, 승인 커밋 SHA 고정 병합, 검토 중 재제출 차단, 팀원 승인 인원 설정. <a href="https://github.com/DotoriLab/Beot/releases/tag/v1.3.5">1.3.5 ↗</a> · <a href="https://github.com/DotoriLab/Beot/releases">모든 릴리스 ↗</a></p>
+              </details>
+            </div>
+            <p style="margin-top: 12px;"><strong>1.x에서 옮긴다면</strong> 리더와 팀원 모두 업데이트하세요. 2.x 서버에서 1.x 앱은 읽기만 가능합니다. 직접 연결 방식의 <code>.mcp.json</code>을 쓰면 합류 명령을 한 번 더 실행하세요. <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.0.0">2.0 전환 안내 ↗</a></p>
           </div>
         </div>
 
@@ -584,7 +587,7 @@
           </details>
           <details id="agents">
             <summary>어떤 에이전트를 연결할 수 있나요?</summary>
-            <p>합류할 때 Claude Code와 Codex용 설정이 자동으로 만들어집니다. Cursor, Gemini CLI, VS Code는 합류 명령 끝에 <code>--apps cursor,gemini,vscode</code>를 붙이세요. Orca 봇은 Node.js를 설치한 뒤 앱 설정에서 연결합니다.</p>
+            <p>합류할 때 Claude Code와 Codex용 설정이 자동으로 만들어집니다. Cursor, Gemini CLI, VS Code는 합류 명령 끝에 <code>--apps cursor,gemini,vscode</code>를 붙이세요. Orca 봇은 Node.js를 설치한 뒤 앱 설정에서 연결하며, Claude Duet·Meta Muse 같은 모바일 AI 비서는 팀원 카드의 <strong>[AI 비서 연결]</strong>에서 양방향 격리 읽기 전용 브리핑(<code>sc_brief</code>)으로 연결할 수 있습니다.</p>
           </details>
           <details>
             <summary>오류를 어디에 알리나요?</summary>
