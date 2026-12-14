@@ -10,7 +10,7 @@
 <p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 <b>3단 자동 CI 검증</b>과 <b>사람의 최종 승인</b>을 거쳐 <code>main</code>에 합칩니다.</p>
 
 <p align="center">
-  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.5.3-b6452c?style=flat-square" alt="Windows v2.5.3"></a>
+  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.5.4-b6452c?style=flat-square" alt="Windows v2.5.4"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-233938?style=flat-square" alt="AGPL-3.0 라이선스"></a>
   <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/DotoriLab-Beot-40605a?style=flat-square" alt="벗 공식 사이트"></a>
 </p>
@@ -19,7 +19,7 @@
   <strong><a href="https://dotorilab.github.io/Beot/#start">Windows 설치 파일 받기</a></strong> ·
   <a href="https://dotorilab.github.io/Beot/#desk">승인 체험</a> ·
   <a href="docs/안내서/벗_안내서.pdf">안내서 PDF</a> ·
-  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.5.3">v2.5.3 릴리스 노트</a>
+  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.5.4">v2.5.4 릴리스 노트</a>
 </p>
 
 ## 한눈에 보기
@@ -74,8 +74,9 @@
 - **한국어·영어 & 문방사우 4테마**: 한/영 즉시 전환, 한지·벼루·먹·붓 테마, 자동 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동을 지원합니다.
 
 <details>
-<summary><b>최근 릴리스별 업데이트 요약 (v2.5.3 ~ v1.3.5)</b></summary>
+<summary><b>최근 릴리스별 업데이트 요약 (v2.5.4 ~ v1.3.5)</b></summary>
 
+- [**v2.5.4**](https://github.com/DotoriLab/Beot/releases/tag/v2.5.4) — 1단 사전 검사 실패(`ok: false`) 시 `task_submit` 제출 단계에서 즉시 거부, 주간 보기 선행 대기 막대를 5px 연회색 반투명 윤곽 막대로 개선.
 - [**v2.5.3**](https://github.com/DotoriLab/Beot/releases/tag/v2.5.3) — 일 상세 패널 `읽는 중...` 영구 멈춤 수정(`tasks.js`), 주간 보기 선행 대기 막대를 깔끔한 수평 점선으로 변경(`tasks.css`), 실브라우저 E2E 검증 범위 보강.
 - [**v2.5.2**](https://github.com/DotoriLab/Beot/releases/tag/v2.5.2) — 3단 CI 활성화 상태에서 1차 검토 통과(실행) 전 그래프가 `꺼짐` 대신 `GitHub Actions` · `대기`로 표시되도록 수정.
 - [**v2.5.1**](https://github.com/DotoriLab/Beot/releases/tag/v2.5.1) — `v2.5.0` Windows 배포판에서 PyInstaller `smtplib` 제외로 프로젝트 서버가 기동하지 않던 문제 긴급 수정.
@@ -108,7 +109,7 @@
 
 Windows 10 또는 11과 Git이 필요합니다. 팀원은 사용할 AI 에이전트에 미리 로그인하세요. 설치판은 Python을 따로 설치할 필요가 없습니다.
 
-1. [설치판 (beot-setup-2.5.3.exe)](https://github.com/DotoriLab/Beot/releases/download/v2.5.3/beot-setup-2.5.3.exe)을 실행하거나 [포터블 ZIP (beot-portable-2.5.3.zip)](https://github.com/DotoriLab/Beot/releases/download/v2.5.3/beot-portable-2.5.3.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.5.3/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
+1. [설치판 (beot-setup-2.5.4.exe)](https://github.com/DotoriLab/Beot/releases/download/v2.5.4/beot-setup-2.5.4.exe)을 실행하거나 [포터블 ZIP (beot-portable-2.5.4.zip)](https://github.com/DotoriLab/Beot/releases/download/v2.5.4/beot-portable-2.5.4.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.5.4/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
 2. `app` 폴더와 같은 위치에 있는 `beot.exe`를 엽니다.
 3. 아래에서 내 역할에 맞는 절차를 따릅니다.
 
