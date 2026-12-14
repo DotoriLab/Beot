@@ -10,7 +10,7 @@
 <p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 <b>3단 자동 CI 검증</b>과 <b>사람의 최종 승인</b>을 거쳐 <code>main</code>에 합칩니다.</p>
 
 <p align="center">
-  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.4.0-b6452c?style=flat-square" alt="Windows v2.4.0"></a>
+  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v2.4.1-b6452c?style=flat-square" alt="Windows v2.4.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-233938?style=flat-square" alt="AGPL-3.0 라이선스"></a>
   <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/DotoriLab-Beot-40605a?style=flat-square" alt="벗 공식 사이트"></a>
 </p>
@@ -19,7 +19,7 @@
   <strong><a href="https://dotorilab.github.io/Beot/#start">Windows 설치 파일 받기</a></strong> ·
   <a href="https://dotorilab.github.io/Beot/#desk">승인 체험</a> ·
   <a href="docs/안내서/벗_안내서.pdf">안내서 PDF</a> ·
-  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.4.0">v2.4.0 릴리스 노트</a>
+  <a href="https://github.com/DotoriLab/Beot/releases/tag/v2.4.1">v2.4.1 릴리스 노트</a>
 </p>
 
 ## 한눈에 보기
@@ -74,8 +74,9 @@
 - **한국어·영어 & 문방사우 4테마**: 한/영 즉시 전환, 한지·벼루·먹·붓 테마, 자동 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동을 지원합니다.
 
 <details>
-<summary><b>최근 릴리스별 업데이트 요약 (v2.4.0 ~ v1.3.5)</b></summary>
+<summary><b>최근 릴리스별 업데이트 요약 (v2.4.1 ~ v1.3.5)</b></summary>
 
+- [**v2.4.1**](https://github.com/DotoriLab/Beot/releases/tag/v2.4.1) — `1단 자기 보고 없이 제출 차단` 선택 옵션(`ci_require_tier1`, 기본 꺼짐), CI 그래프 1단 `미보고 (2단 검증)` 표기, 승인 모달 `[메모 내용으로 후속 일 함께 등록]` 체크박스 추가.
 - [**v2.4.0**](https://github.com/DotoriLab/Beot/releases/tag/v2.4.0) — 에이전트 연결 안정화·자가 복구(`beot watch` 401/403 즉시 중단·절전 복귀 catch-up·원자적 `watch_seq`·PID 락, 죽은 세션 PID 1분 복귀, AC 전원 한정 절전 방지), 채팅·일 상세 에이전트 실시간 상태 안내·`자리 비움` 토글·반려 재시도 브리프·미착수 병목 안내, CI 파이프라인 가운데 정렬 및 `[지금 확인]` 배너 스크롤 수정.
 - [**v2.3.0**](https://github.com/DotoriLab/Beot/releases/tag/v2.3.0) — 조건부 승인 & 후속 일 자동 생성(`Approve with follow-up`), Diff 파일 분류·범위 울타리(`Scope Fence`)·커밋 SHA별 확인 체크리스트, `빠른 검토` 큐 탭, 일 스레드→결정 요청 원클릭 승격, 기존 대형 UI 7모듈 분해 및 독립 보안 검토(브레이스 DoS 상한·사전 검증) 반영.
 - [**v2.2.2**](https://github.com/DotoriLab/Beot/releases/tag/v2.2.2) — CI 미실행 인장 중립화(`.na`) 및 2단 미실행 Fail-Closed, 계획 변경 제안(`kind=plan`) CI 비대칭 수정, 검토 우측 사이드바 리디자인(540px·카드 계층·긴 메모/1차 검토/스킵 접기·`04 최종 결정` 하단 고정) 및 흐름 보기 카드 공간 최적화.
@@ -104,7 +105,7 @@
 
 Windows 10 또는 11과 Git이 필요합니다. 팀원은 사용할 AI 에이전트에 미리 로그인하세요. 설치판은 Python을 따로 설치할 필요가 없습니다.
 
-1. [설치판 (beot-setup-2.4.0.exe)](https://github.com/DotoriLab/Beot/releases/download/v2.4.0/beot-setup-2.4.0.exe)을 실행하거나 [포터블 ZIP (beot-portable-2.4.0.zip)](https://github.com/DotoriLab/Beot/releases/download/v2.4.0/beot-portable-2.4.0.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.4.0/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
+1. [설치판 (beot-setup-2.4.1.exe)](https://github.com/DotoriLab/Beot/releases/download/v2.4.1/beot-setup-2.4.1.exe)을 실행하거나 [포터블 ZIP (beot-portable-2.4.1.zip)](https://github.com/DotoriLab/Beot/releases/download/v2.4.1/beot-portable-2.4.1.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v2.4.1/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
 2. `app` 폴더와 같은 위치에 있는 `beot.exe`를 엽니다.
 3. 아래에서 내 역할에 맞는 절차를 따릅니다.
 
