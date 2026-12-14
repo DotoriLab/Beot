@@ -154,8 +154,8 @@
     }
     if (heroFrameTitle) {
       heroFrameTitle.textContent = isDark
-        ? "벗 v2.2.1 · 프로젝트 대시보드 (벼루 테마)"
-        : "벗 v2.2.1 · 프로젝트 대시보드 (한지 테마)";
+        ? "벗 v2.2.2 · 프로젝트 대시보드 (벼루 테마)"
+        : "벗 v2.2.2 · 프로젝트 대시보드 (한지 테마)";
     }
     heroThemeBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.heroTheme === mode));
