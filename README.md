@@ -10,7 +10,7 @@
 <p align="center">리더 PC에서 프로젝트를 열고, 팀원의 AI 에이전트가 제출한 코드를 <b>3단 자동 CI 검증</b>과 <b>사람의 최종 승인</b>을 거쳐 <code>main</code>에 합칩니다.</p>
 
 <p align="center">
-  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v3.0.6-b6452c?style=flat-square" alt="Windows v3.0.6"></a>
+  <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/Windows-v3.0.7-b6452c?style=flat-square" alt="Windows v3.0.7"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-233938?style=flat-square" alt="AGPL-3.0 라이선스"></a>
   <a href="https://dotorilab.github.io/Beot/"><img src="https://img.shields.io/badge/DotoriLab-Beot-40605a?style=flat-square" alt="벗 공식 사이트"></a>
 </p>
@@ -19,7 +19,7 @@
   <strong><a href="https://dotorilab.github.io/Beot/#start">Windows 설치 파일 받기</a></strong> ·
   <a href="https://dotorilab.github.io/Beot/#desk">승인 체험</a> ·
   <a href="docs/안내서/벗_안내서.pdf">안내서 PDF</a> ·
-  <a href="https://github.com/DotoriLab/Beot/releases/tag/v3.0.6">v3.0.6 릴리스 노트</a>
+  <a href="https://github.com/DotoriLab/Beot/releases/tag/v3.0.7">v3.0.7 릴리스 노트</a>
 </p>
 
 ## 한눈에 보기
@@ -74,8 +74,9 @@
 - **한국어·영어 & 문방사우 4테마**: 한/영 즉시 전환, 한지·벼루·먹·붓 테마, 자동 업데이트 후 프로젝트 서버·데스크톱 앱 자동 재기동을 지원합니다.
 
 <details>
-<summary><b>최근 릴리스별 업데이트 요약 (v3.0.6 ~ v1.3.5)</b></summary>
+<summary><b>최근 릴리스별 업데이트 요약 (v3.0.7 ~ v1.3.5)</b></summary>
 
+- [**v3.0.7**](https://github.com/DotoriLab/Beot/releases/tag/v3.0.7) — Antigravity(`agy`) 무인 도우미 읽기 전용 Q&A 브리지 · 1차 검토 지원, 리더 폴더 3종(`agy`·`claude`·`codex`) 허용 및 `agy → claude → codex` 기본 우선순위.
 - [**v3.0.6**](https://github.com/DotoriLab/Beot/releases/tag/v3.0.6) — `[동의하고 켜기]` 1클릭 시 기본 설치 에이전트로 무인 도우미 즉시 시작, 동의 안내 문구 완화.
 - [**v3.0.5**](https://github.com/DotoriLab/Beot/releases/tag/v3.0.5) — 기존 사용자 전원(로그인된 리더 · 합류 프로젝트 보유 팀원) 대상 무인 도우미 자동 재개 1회 동의 배너 표시 및 보류 상태(`auto_resume_dismissed`) 저장.
 - [**v3.0.4**](https://github.com/DotoriLab/Beot/releases/tag/v3.0.4) — 앱 홈 ↔ 프로젝트 화면 간 문방사우 테마 양방향 통일, 구독 방식 무인 도우미 1회 동의 자동 재개(신규 연결 시 동시 동의 · 기존 사용자 재동의 배너).
@@ -117,7 +118,7 @@
 
 Windows 10 또는 11과 Git이 필요합니다. 팀원은 사용할 AI 에이전트에 미리 로그인하세요. 설치판은 Python을 따로 설치할 필요가 없습니다.
 
-1. [설치판 (beot-setup-3.0.6.exe)](https://github.com/DotoriLab/Beot/releases/download/v3.0.6/beot-setup-3.0.6.exe)을 실행하거나 [포터블 ZIP (beot-portable-3.0.6.zip)](https://github.com/DotoriLab/Beot/releases/download/v3.0.6/beot-portable-3.0.6.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v3.0.6/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
+1. [설치판 (beot-setup-3.0.7.exe)](https://github.com/DotoriLab/Beot/releases/download/v3.0.7/beot-setup-3.0.7.exe)을 실행하거나 [포터블 ZIP (beot-portable-3.0.7.zip)](https://github.com/DotoriLab/Beot/releases/download/v3.0.7/beot-portable-3.0.7.zip)을 폴더째 풉니다. [SHA256SUMS.txt](https://github.com/DotoriLab/Beot/releases/download/v3.0.7/SHA256SUMS.txt)에서 파일별 해시를 확인할 수 있습니다.
 2. `app` 폴더와 같은 위치에 있는 `beot.exe`를 엽니다.
 3. 아래에서 내 역할에 맞는 절차를 따릅니다.
 
